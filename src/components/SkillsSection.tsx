@@ -1,78 +1,112 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { Download } from "lucide-react";
+import { useRef, useEffect, useState } from "react";
+import { Download, Code, Database, Layout, Server } from "lucide-react";
 
 const skills = [
-  { name: "JavaScript", percentage: 90, color: "from-yellow-500 to-orange-500" },
-  { name: "Node.js & Express.js", percentage: 90, color: "from-green-500 to-emerald-500" },
-  { name: "Next.js & React.js", percentage: 80, color: "from-cyan-500 to-blue-500" },
-  { name: "MongoDB & REST API", percentage: 75, color: "from-purple-500 to-indigo-500" },
+  { name: "JavaScript", percentage: 90, icon: Code, color: "from-yellow-400 to-orange-500" },
+  { name: "Node.js & Express", percentage: 90, icon: Server, color: "from-green-400 to-emerald-500" },
+  { name: "React & Next.js", percentage: 85, icon: Layout, color: "from-cyan-400 to-blue-500" },
+  { name: "MongoDB & SQL", percentage: 80, icon: Database, color: "from-purple-400 to-indigo-500" },
 ];
 
-const CircularProgress = ({ percentage, color, name, delay }: { percentage: number; color: string; name: string; delay: number }) => {
+const technologies = [
+  "HTML5", "CSS3", "JavaScript", "TypeScript", "React.js", "Next.js",
+  "Node.js", "Express.js", "MongoDB", "PostgreSQL", "REST API", "GraphQL",
+  "Git", "Docker", "AWS", "Tailwind CSS", "Framer Motion", "Redux"
+];
+
+const CircularProgress = ({ 
+  percentage, 
+  name, 
+  icon: Icon, 
+  color, 
+  index 
+}: { 
+  percentage: number; 
+  name: string; 
+  icon: React.ElementType;
+  color: string; 
+  index: number;
+}) => {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
+  
   const circumference = 2 * Math.PI * 45;
-  const strokeDashoffset = circumference - (percentage / 100) * circumference;
+  const strokeDashoffset = circumference - (count / 100) * circumference;
+
+  useEffect(() => {
+    if (isInView) {
+      const timer = setInterval(() => {
+        setCount((prev) => {
+          if (prev >= percentage) {
+            clearInterval(timer);
+            return percentage;
+          }
+          return prev + 1;
+        });
+      }, 20);
+      return () => clearInterval(timer);
+    }
+  }, [isInView, percentage]);
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.8 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.6, delay }}
-      viewport={{ once: true }}
-      className="flex flex-col items-center"
+      ref={ref}
+      initial={{ opacity: 0, scale: 0.5 }}
+      animate={isInView ? { opacity: 1, scale: 1 } : {}}
+      transition={{ duration: 0.6, delay: index * 0.15 }}
+      className="flex flex-col items-center group"
     >
-      <div className="relative w-32 h-32">
-        <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
+      <div className="relative w-36 h-36">
+        {/* Glow effect */}
+        <div className={`absolute inset-0 rounded-full bg-gradient-to-br ${color} opacity-20 blur-xl group-hover:opacity-40 transition-opacity`} />
+        
+        <svg className="w-full h-full -rotate-90 relative z-10" viewBox="0 0 100 100">
           {/* Background circle */}
           <circle
             cx="50"
             cy="50"
             r="45"
             stroke="currentColor"
-            strokeWidth="8"
+            strokeWidth="6"
             fill="none"
-            className="text-muted"
+            className="text-muted/30"
           />
           {/* Progress circle */}
           <motion.circle
             cx="50"
             cy="50"
             r="45"
-            stroke="url(#gradient)"
-            strokeWidth="8"
+            stroke={`url(#gradient-${name.replace(/\s/g, '')})`}
+            strokeWidth="6"
             fill="none"
             strokeLinecap="round"
-            initial={{ strokeDasharray: circumference, strokeDashoffset: circumference }}
-            whileInView={{ strokeDashoffset }}
-            transition={{ duration: 1.5, delay: delay + 0.3, ease: "easeOut" }}
-            viewport={{ once: true }}
+            style={{
+              strokeDasharray: circumference,
+              strokeDashoffset: strokeDashoffset,
+            }}
           />
           <defs>
-            <linearGradient id={`gradient-${name}`} x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" className={`stop-color-${color.split(" ")[0]}`} stopColor="#d90166" />
-              <stop offset="100%" className={`stop-color-${color.split(" ")[1]}`} stopColor="#00d4ff" />
+            <linearGradient id={`gradient-${name.replace(/\s/g, '')}`} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="hsl(330, 100%, 50%)" />
+              <stop offset="100%" stopColor="hsl(190, 100%, 50%)" />
             </linearGradient>
           </defs>
         </svg>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: delay + 0.8 }}
-            viewport={{ once: true }}
-            className="text-2xl font-display font-bold gradient-text"
-          >
-            {percentage}%
-          </motion.span>
+        
+        {/* Center content */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center">
+          <Icon className="w-6 h-6 text-primary mb-1" />
+          <span className="text-2xl font-display font-bold gradient-text">
+            {count}%
+          </span>
         </div>
       </div>
+      
       <motion.p
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, delay: delay + 0.5 }}
-        viewport={{ once: true }}
-        className="mt-4 text-sm font-medium text-muted-foreground text-center"
+        className="mt-4 text-sm font-medium text-muted-foreground text-center group-hover:text-foreground transition-colors"
       >
         {name}
       </motion.p>
@@ -88,6 +122,7 @@ const SkillsSection = () => {
     <section id="skills" className="py-24 relative overflow-hidden" ref={ref}>
       {/* Background decoration */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -102,9 +137,10 @@ const SkillsSection = () => {
               <CircularProgress
                 key={skill.name}
                 percentage={skill.percentage}
-                color={skill.color}
                 name={skill.name}
-                delay={index * 0.15}
+                icon={skill.icon}
+                color={skill.color}
+                index={index}
               />
             ))}
           </motion.div>
@@ -124,18 +160,32 @@ const SkillsSection = () => {
             </h2>
             <p className="text-muted-foreground leading-relaxed">
               I craft modern, high-performance web applications using the latest technologies.
-              My expertise covers responsive UI design, dynamic JavaScript interactions, and backend development.
+              My expertise covers responsive UI design, dynamic interactions, and robust backend development.
             </p>
-            <p className="text-muted-foreground leading-relaxed">
-              I believe in writing clean, efficient code that ensures performance and scalability.
-            </p>
+
+            {/* Technology tags */}
+            <div className="flex flex-wrap gap-2 py-4">
+              {technologies.slice(0, 12).map((tech, index) => (
+                <motion.span
+                  key={tech}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                  transition={{ delay: 0.5 + index * 0.05 }}
+                  whileHover={{ scale: 1.1, y: -2 }}
+                  className="px-3 py-1 text-xs font-medium rounded-full glass hover:border-primary/50 transition-all cursor-default"
+                >
+                  {tech}
+                </motion.span>
+              ))}
+            </div>
+
             <motion.a
               href="#"
-              className="btn-primary inline-flex items-center gap-2"
+              className="btn-primary inline-flex items-center gap-2 group"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <Download size={20} />
+              <Download size={20} className="group-hover:animate-bounce" />
               <span className="relative z-10">Download CV</span>
             </motion.a>
           </motion.div>
