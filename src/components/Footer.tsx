@@ -78,7 +78,7 @@ const Footer = () => {
 
           {/* Copyright */}
           <p className="text-muted-foreground">
-            © 2025 All Rights Reserved |{" "}
+            © 2026 All Rights Reserved |{" "}
             <span className="gradient-text font-semibold">Shivam Yadav</span>
           </p>
         </motion.div>

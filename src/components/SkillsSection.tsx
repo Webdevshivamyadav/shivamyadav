@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { Download, Code, Database, Layout, Server } from "lucide-react";
-
+import shivamCv from '../../public/shivam_yadav- SDE.pdf'
 const skills = [
   { name: "JavaScript", percentage: 90, icon: Code, color: "from-yellow-400 to-orange-500" },
   { name: "Node.js & Express", percentage: 90, icon: Server, color: "from-green-400 to-emerald-500" },
@@ -180,7 +180,8 @@ const SkillsSection = () => {
             </div>
 
             <motion.a
-              href="#"
+              href={shivamCv}
+              target="_blank"
               className="btn-primary inline-flex items-center gap-2 group"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

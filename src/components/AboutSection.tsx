@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { MessageCircle, ArrowRight } from "lucide-react";
-
+import shivamImage from '../../public/shivam.jpg';
 const stats = [
   { number: "20+", label: "Projects Completed" },
   { number: "15+", label: "Happy Clients" },
@@ -33,7 +33,9 @@ const AboutSection = () => {
               <div className="relative aspect-square max-w-md mx-auto">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 rounded-3xl rotate-6" />
                 <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-muted to-card border border-border/50 aspect-square flex items-center justify-center">
-                  <span className="text-9xl font-display font-bold gradient-text">S</span>
+                  <span className="text-9xl font-display font-bold gradient-text">
+                    <img src={shivamImage} alt="" />
+                  </span>
                 </div>
               </div>
 
@@ -69,7 +71,7 @@ const AboutSection = () => {
             </p>
 
             <p className="text-muted-foreground leading-relaxed">
-              Currently pursuing my MCA from Invertis University, I blend academic excellence with hands-on development experience. My journey in web development has equipped me with expertise in modern technologies like HTML5, CSS3, JavaScript, Node.js, Express.js, Next.js, React.js, MongoDB, and REST APIs.
+              My journey in web development has equipped me with expertise in modern technologies like HTML5, CSS3, JavaScript, Node.js, Express.js, Next.js, React.js, MongoDB, and REST APIs.
             </p>
 
             <p className="text-muted-foreground leading-relaxed">

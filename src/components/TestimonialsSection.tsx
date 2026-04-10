@@ -7,7 +7,6 @@ const testimonials = [
   {
     id: 1,
     name: "Rahul Sharma",
-    role: "CEO, TechStart",
     content: "Shivam delivered an exceptional e-commerce platform that exceeded our expectations. His attention to detail and technical expertise are remarkable.",
     rating: 5,
     avatar: "RS",
@@ -15,7 +14,6 @@ const testimonials = [
   {
     id: 2,
     name: "Priya Patel",
-    role: "Founder, DesignHub",
     content: "Working with Shivam was a pleasure. He transformed our vision into a beautiful, functional website that our clients love.",
     rating: 5,
     avatar: "PP",
@@ -23,7 +21,6 @@ const testimonials = [
   {
     id: 3,
     name: "Amit Kumar",
-    role: "Product Manager, InnovateTech",
     content: "Shivam's full-stack skills are impressive. He built our entire platform from scratch with clean, maintainable code.",
     rating: 5,
     avatar: "AK",
@@ -31,7 +28,6 @@ const testimonials = [
   {
     id: 4,
     name: "Sneha Gupta",
-    role: "Director, EduLearn",
     content: "The library management system Shivam created has transformed how our students access resources. Highly recommended!",
     rating: 5,
     avatar: "SG",
@@ -122,9 +118,7 @@ const TestimonialsSection = () => {
                     <h4 className="font-display font-bold text-lg">
                       {testimonials[currentIndex].name}
                     </h4>
-                    <p className="text-muted-foreground text-sm">
-                      {testimonials[currentIndex].role}
-                    </p>
+                    
                   </div>
                 </div>
               </motion.div>

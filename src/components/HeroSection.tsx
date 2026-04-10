@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Download, MessageCircle, Instagram, Facebook, Twitter, Linkedin, ChevronDown } from "lucide-react";
-
+import ShivamImage from '../../public/shivam.jpg'
 const roles = ["Full Stack Developer", "UI/UX Designer", "Web Developer", "Problem Solver"];
-
+import shivamCv from '../../public/shivam_yadav- SDE.pdf'
 const HeroSection = () => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
@@ -138,7 +138,8 @@ const HeroSection = () => {
 
             <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
               <motion.a
-                href="#"
+                href={shivamCv}
+                target="_blank"
                 className="btn-primary flex items-center gap-2 group"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -186,6 +187,7 @@ const HeroSection = () => {
             transition={{ duration: 1, delay: 0.5 }}
             className="relative flex justify-center lg:justify-end"
           >
+          
             <div className="relative">
               {/* Multiple rotating rings */}
               <motion.div
@@ -237,7 +239,7 @@ const HeroSection = () => {
                     animate={{ scale: [1, 1.05, 1] }}
                     transition={{ duration: 3, repeat: Infinity }}
                   >
-                    S
+                    <img src={ShivamImage} alt="" />
                   </motion.span>
                 </div>
               </motion.div>
